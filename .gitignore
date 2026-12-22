@@ -1,0 +1,4 @@
+.claude/
+.code-review-graph/
+node_modules/
+.DS_Store
