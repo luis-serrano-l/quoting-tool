@@ -43,6 +43,16 @@ export const CITIES = {
   tij: { name: 'Tijuana', tariff: '1', region: 'bc', yield: y(1795) },
 };
 
+// Brand presets. Each keeps white text above 4.5:1.
+export const COLORS = {
+  cobalto: '#1D4ED8',
+  selva: '#0F6B4F',
+  granate: '#A3203B',
+  cobre: '#9A4A14',
+  violeta: '#6D28D9',
+  grafito: '#2B3445',
+};
+
 export const BILL = { min: 500, max: 30000, step: 100, hardMin: 100, hardMax: 200000 };
 export const TERMS = [0, 12, 24, 36, 48]; // months; 0 is cash
 export const STATUSES = ['draft', 'sent', 'accepted'];

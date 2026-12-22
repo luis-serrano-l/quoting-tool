@@ -1,0 +1,57 @@
+/* Golden-ratio scale: Fibonacci spacing, type sizes a square root of phi apart. */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('../fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 20px;
+  --s5: 32px;
+  --s6: 52px;
+  --s7: 84px;
+  --s8: 136px;
+
+  --t-xs: 13px;
+  --t-sm: 14px;
+  --t-base: 16px;
+  --t-lg: 20px;
+  --t-xl: 26px;
+  --t-2xl: 33px;
+  --t-3xl: 36px;
+  --t-4xl: 53px;
+
+  --w-sm: 520px;
+  --w-md: 660px;
+  --w-lg: 840px;
+  --w-xl: 1068px;
+  --w-2xl: 1360px;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-card: 20px;
+  --phi: 1.618;
+
+  /* Workbench: overcast sky and silicon navy, so any brand colour sits well on top. */
+  --bg: #e9edf4;
+  --surface: #ffffff;
+  --sunken: #f3f5f9;
+  --ink: #14213d;
+  --muted: #55607a;
+  --line: #d3dae6;
+  --line-strong: #8b95a9;
+  --danger: #b42318;
+  --ok: #0f6b4f;
+  --sun: #f5b700;
+
+  /* Set from the company settings. */
+  --brand: #1d4ed8;
+  --brand-soft: color-mix(in srgb, var(--brand) 10%, white);
+
+  --shadow-paper: 0 1px 2px rgb(20 33 61 / 0.08), 0 12px 32px -8px rgb(20 33 61 / 0.18);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

@@ -1,0 +1,29 @@
+/* One letter page. Screen breakpoints do not apply on paper, so the layout is set here. */
+@media print {
+  @page { size: letter; margin: 12mm; }
+  html, body { background: #fff; min-height: 0; }
+  .topbar, .tabs, .editor, .paper-actions, .peek, .toast, .viewer-bar, dialog { display: none !important; }
+  .workspace, body.viewer .workspace { display: block; padding: 0; max-width: none; }
+  .preview { display: block !important; }
+  .paper { box-shadow: none; border-radius: 0; max-width: none; }
+  .paper-head { padding: 10px 24px; }
+  .paper-company { font-size: 20px; }
+  .paper-body { padding: 12px 24px 0; gap: 10px; }
+  .block { gap: 4px; break-inside: avoid; }
+  .preview { gap: 0; }
+  .lead { font-size: 22px; }
+  .lead-2 { font-size: 16px; line-height: 1.4; }
+  .note { line-height: 1.4; max-width: none; }
+  .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .facts > div { padding: 6px 12px 6px 0; border-top: 0 !important; }
+  .facts > div + div { padding-left: 12px !important; border-left: 1px solid var(--line) !important; }
+  .facts dd { font-size: 16px; }
+  .bars { gap: 4px; }
+  .bar { grid-template-columns: 110px 1fr; gap: 12px; }
+  .bar-fill { height: 20px; }
+  .invest { font-size: 14px; }
+  .invest th, .invest td { padding: 3px 0; }
+  .invest tr.total > * { font-size: 16px; }
+  .paper-foot { padding-top: 6px; gap: 0; }
+  .paper-head, .bar-fill, .bar-fill i, .legend i, .paper-logo { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

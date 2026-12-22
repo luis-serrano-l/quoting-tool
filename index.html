@@ -3,9 +3,263 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e9edf4">
+<meta name="description" content="Cotizador solar: del recibo de luz a una propuesta lista para enviar.">
 <title>Cotizador solar</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/print.css">
 </head>
-<body>
-<p>Cotizador solar: en construcción.</p>
+<body data-tab="form">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" id="brandMark" aria-hidden="true"></span>
+    <span class="brand-name" id="brandName">Helio Solar</span>
+    <span class="brand-tag" data-i18n="appTag">Cotizador</span>
+  </div>
+  <nav class="topnav" aria-label="Principal" data-i18n-aria="navMain">
+    <button class="btn ghost" id="openProjects" type="button" aria-label="Proyectos" data-i18n-aria="projects">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span data-i18n="projects">Proyectos</span>
+      <span class="count" id="projectCount">5</span>
+    </button>
+    <button class="btn ghost" id="openCompany" type="button" aria-label="Mi empresa" data-i18n-aria="company">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M15 9h3a2 2 0 0 1 2 2v10M2 21h20M8 7h3M8 11h3M8 15h3"/></svg>
+      <span data-i18n="company">Mi empresa</span>
+    </button>
+    <button class="btn ghost lang" id="langToggle" type="button" aria-label="Switch to English">EN</button>
+  </nav>
+</header>
+
+<div class="tabs" role="tablist" aria-label="Vista" data-i18n-aria="view">
+  <button role="tab" id="tabForm" type="button" aria-controls="editor" aria-selected="true" data-tab="form" data-i18n="tabForm">Datos</button>
+  <button role="tab" id="tabPaper" type="button" aria-controls="preview" aria-selected="false" data-tab="paper" data-i18n="tabPaper">Propuesta</button>
+</div>
+
+<main class="workspace">
+  <section class="editor" id="editor" aria-labelledby="editorTitle">
+    <div class="editor-head">
+      <h1 id="editorTitle">Nueva cotización</h1>
+      <button class="btn ghost small" id="newQuote" type="button">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span data-i18n="newQuote">Nueva</span>
+      </button>
+    </div>
+
+    <form id="quoteForm" class="fields" autocomplete="off" novalidate>
+      <div class="field">
+        <label for="customer" data-i18n="customer">Cliente</label>
+        <input id="customer" name="customer" type="text" maxlength="60" placeholder="Familia Ortega Ruiz" data-i18n-ph="customerPh">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="city" data-i18n="city">Ciudad</label>
+          <select id="city" name="city"></select>
+        </div>
+        <div class="field">
+          <label for="tariff" data-i18n="tariff">Tarifa</label>
+          <select id="tariff" name="tariff"></select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="bill" data-i18n="bill">Recibo de CFE, cada dos meses</label>
+        <div class="money">
+          <span aria-hidden="true">$</span>
+          <input id="bill" name="bill" type="number" inputmode="numeric" min="100" max="200000" step="100" aria-describedby="billHint">
+          <span class="unit" aria-hidden="true">MXN</span>
+        </div>
+        <input id="billRange" class="slider" type="range" min="500" max="30000" step="100" aria-label="Recibo de CFE" data-i18n-aria="billSlider">
+        <p class="hint" id="billHint" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <span class="label" id="panelsLabel" data-i18n="panels">Paneles</span>
+        <div class="stepper" role="group" aria-labelledby="panelsLabel">
+          <button type="button" id="panelsLess" aria-label="Quitar un panel" data-i18n-aria="panelsLess">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+          </button>
+          <output id="panelsOut" aria-live="polite">8</output>
+          <button type="button" id="panelsMore" aria-label="Agregar un panel" data-i18n-aria="panelsMore">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button type="button" class="link" id="panelsReset" hidden></button>
+        </div>
+        <p class="hint" id="panelsHint"></p>
+      </div>
+
+      <fieldset class="field">
+        <legend data-i18n="payment">Forma de pago</legend>
+        <div class="segmented" id="terms"></div>
+        <p class="hint" id="termHint"></p>
+      </fieldset>
+    </form>
+
+    <div class="editor-foot">
+      <button class="btn primary" id="saveQuote" type="button">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5zM8 3v6h7V3M8 21v-7h8v7"/></svg>
+        <span data-i18n="save">Guardar proyecto</span>
+      </button>
+      <p class="hint saved-note" id="savedNote" hidden data-i18n="autosaved">Los cambios se guardan solos.</p>
+      <label class="status-pick">
+        <span class="sr" data-i18n="status">Estado</span>
+        <select id="status"></select>
+      </label>
+    </div>
+  </section>
+
+  <section class="preview" id="preview" aria-labelledby="paperTitle">
+    <div class="paper-actions">
+      <button class="btn wa" id="shareWa" type="button">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+        <span data-i18n="sendWa">Enviar por WhatsApp</span>
+      </button>
+      <button class="btn" id="copyLink" type="button">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+        <span data-i18n="copyLink">Copiar enlace</span>
+      </button>
+      <button class="btn" id="printPdf" type="button">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>
+        <span data-i18n="pdf">Guardar PDF</span>
+      </button>
+    </div>
+
+    <article class="paper" id="paper">
+      <header class="paper-head">
+        <div class="paper-brand">
+          <span class="paper-logo" id="paperLogo" hidden><img id="paperLogoImg" alt=""></span>
+          <span class="paper-company" id="paperCompany">Helio Solar</span>
+        </div>
+        <div class="paper-meta">
+          <span data-i18n="proposal">Propuesta solar</span>
+          <time id="paperDate"></time>
+        </div>
+      </header>
+
+      <div class="paper-body">
+        <div class="block">
+          <p class="for" id="paperFor"></p>
+          <h2 class="lead" id="paperTitle"></h2>
+          <p class="lead-2" id="paperLead2"></p>
+          <p class="note" id="paperDac" hidden></p>
+        </div>
+
+        <dl class="facts block" id="facts"></dl>
+
+        <div class="block">
+          <h3 data-i18n="monthlyTitle">Lo que pagas cada mes</h3>
+          <div class="bars" id="bars"></div>
+          <p class="note" id="barsNote"></p>
+        </div>
+
+        <div class="block">
+          <h3 data-i18n="chartTitle">Tu saldo a 25 años</h3>
+          <div class="chart" id="chart" role="img"></div>
+          <p class="note" id="chartNote"></p>
+        </div>
+
+        <div class="block">
+          <h3 data-i18n="investTitle">Inversión</h3>
+          <table class="invest" id="invest"><tbody></tbody></table>
+        </div>
+
+        <footer class="paper-foot">
+          <p id="paperFine"></p>
+          <p id="paperContact"></p>
+        </footer>
+      </div>
+    </article>
+
+    <div class="viewer-bar" id="viewerBar" hidden>
+      <button class="btn" id="viewerPdf" type="button"><span data-i18n="pdf">Guardar PDF</span></button>
+      <a class="btn wa" id="viewerWa" hidden target="_blank" rel="noopener"><span data-i18n="askWa">Escribir por WhatsApp</span></a>
+      <a class="link" id="viewerEdit" href="./" data-i18n="openEditor">Abrir el cotizador</a>
+    </div>
+  </section>
+</main>
+
+<div class="peek" id="peek">
+  <div>
+    <span class="peek-label" data-i18n="newBill">Nuevo recibo</span>
+    <strong id="peekBill"></strong>
+  </div>
+  <button class="btn primary" type="button" id="peekGo" data-i18n="seeProposal">Ver propuesta</button>
+</div>
+
+<dialog class="drawer" id="projectsDialog" closedby="any" aria-labelledby="projectsTitle">
+  <div class="drawer-head">
+    <h2 id="projectsTitle" data-i18n="projects">Proyectos</h2>
+    <button class="btn ghost icon" type="button" data-close aria-label="Cerrar" data-i18n-aria="close">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <p class="drawer-sum" id="projectsSum"></p>
+  <ul class="projects" id="projectsList"></ul>
+  <p class="empty" id="projectsEmpty" hidden data-i18n="noProjects">Aún no hay proyectos. Guarda una cotización y aparecerá aquí.</p>
+</dialog>
+
+<dialog class="drawer" id="companyDialog" closedby="any" aria-labelledby="companyTitle">
+  <div class="drawer-head">
+    <h2 id="companyTitle" data-i18n="company">Mi empresa</h2>
+    <button class="btn ghost icon" type="button" data-close aria-label="Cerrar" data-i18n-aria="close">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <p class="drawer-sum" data-i18n="companyIntro">Cada propuesta sale con tu marca y tus precios. Los cambios se ven al momento.</p>
+  <form id="companyForm" class="fields" autocomplete="off" novalidate>
+    <div class="field">
+      <label for="coName" data-i18n="coName">Nombre de la empresa</label>
+      <input id="coName" type="text" maxlength="40">
+    </div>
+    <div class="field">
+      <span class="label" data-i18n="coLogo">Logotipo</span>
+      <div class="logo-row">
+        <span class="logo-thumb" id="logoThumb" aria-hidden="true"></span>
+        <label class="btn small" for="coLogo" data-i18n="coLogoPick">Subir imagen</label>
+        <input id="coLogo" class="sr" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+        <button class="link" type="button" id="coLogoClear" hidden data-i18n="remove">Quitar</button>
+      </div>
+      <p class="hint error" id="logoError" role="alert" hidden></p>
+    </div>
+    <fieldset class="field">
+      <legend data-i18n="coColor">Color de marca</legend>
+      <div class="swatches" id="swatches"></div>
+    </fieldset>
+    <div class="field">
+      <label for="coPhone" data-i18n="coPhone">WhatsApp de contacto</label>
+      <input id="coPhone" type="tel" inputmode="tel" maxlength="20" placeholder="55 1234 5678">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="coPrice" data-i18n="coPrice">Precio por watt, sin IVA</label>
+        <div class="money"><span aria-hidden="true">$</span><input id="coPrice" type="number" inputmode="decimal" min="5" max="80" step="0.5"></div>
+      </div>
+      <div class="field">
+        <label for="coPanel" data-i18n="coPanel">Potencia del panel</label>
+        <div class="money"><input id="coPanel" type="number" inputmode="numeric" min="300" max="750" step="5"><span class="unit" aria-hidden="true">W</span></div>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="coRate" data-i18n="coRate">Interés anual del financiamiento</label>
+        <div class="money"><input id="coRate" type="number" inputmode="decimal" min="0" max="60" step="0.5"><span class="unit" aria-hidden="true">%</span></div>
+      </div>
+      <div class="field">
+        <label for="coInflation" data-i18n="coInflation">Alza anual de CFE</label>
+        <div class="money"><input id="coInflation" type="number" inputmode="decimal" min="0" max="15" step="0.5"><span class="unit" aria-hidden="true">%</span></div>
+      </div>
+    </div>
+  </form>
+  <button class="link danger" type="button" id="resetDemo" data-i18n="resetDemo">Restablecer la demo</button>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p class="noscript">Este cotizador necesita JavaScript.</p></noscript>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>
