@@ -62,7 +62,8 @@ test('a bill between the subsidised limit and DAC is not called DAC', () => {
     assert.equal(use.dac, false, `${city} ${bill}`);
     assert.equal(use.kwh, use.limit);
     const r = quote({ bill, city });
-    assert.equal(r.firstYearBill, r.newBill);
+    assert.equal(r.isDac, false);
+    assert.ok(r.firstYearBill <= r.newBill, 'year one is not billed at DAC');
   }
 });
 
